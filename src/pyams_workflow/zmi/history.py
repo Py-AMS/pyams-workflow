@@ -10,7 +10,7 @@
 # FOR A PARTICULAR PURPOSE.
 #
 
-"""PyAMS_workflow.zmi.versions module
+"""PyAMS_workflow.zmi.history module
 
 """
 
@@ -48,7 +48,7 @@ class WorkflowVersionHistoryMenuItem(NavigationMenuItem):
     """Workflow history menu item"""
 
     label = _("Version history")
-    icon_class = 'fas fa-history'
+    icon_class = 'fas fa-clock-rotate-left'
     href = '#version-history.html'
 
 

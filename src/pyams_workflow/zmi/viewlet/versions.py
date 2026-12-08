@@ -19,7 +19,7 @@ of existing content versions.
 from pyramid.decorator import reify
 from zope.interface import Interface
 
-from pyams_skin.viewlet.menu import DropdownMenu, MenuItem
+from pyams_skin.viewlet.menu import DropdownMenuItem, DropdownMenu
 from pyams_utils.registry import get_utility
 from pyams_utils.traversing import get_parent
 from pyams_utils.url import absolute_url
@@ -29,10 +29,23 @@ from pyams_workflow.interfaces import IWorkflow, IWorkflowManagedContent, IWorkf
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.interfaces.viewlet import IToolbarViewletManager
 
-
 __docformat__ = 'restructuredtext'
 
 from pyams_workflow import _  # pylint: disable=ungrouped-imports
+
+
+class WorkflowVersionMenuItem(DropdownMenuItem):
+    """Workflow version menu item"""
+
+    def __init__(self, version, request, view, manager, workflow, state):
+        # pylint: disable=too-many-arguments
+        super().__init__(version, request, view, manager)
+        translate = request.localizer.translate
+        self.label = _("Version {id} - {state}").format(
+            id=state.version_id,
+            state=translate(workflow.get_state_label(state.state)))
+        self.icon_class = 'fas fa-arrow-right'
+        self.href = absolute_url(version, request, 'admin')
 
 
 @viewlet_config(name='pyams_workflow.versions',
@@ -42,7 +55,7 @@ class WorkflowVersionsMenu(DropdownMenu):
     """Workflow versions menu viewlet"""
 
     status = 'info'
-    css_class = 'btn-sm'
+    css_class = 'btn-sm me-2'
 
     @reify
     def workflow(self):
@@ -61,17 +74,8 @@ class WorkflowVersionsMenu(DropdownMenu):
 
     def _get_viewlets(self):
         translate = self.request.localizer.translate
+        workflow = get_utility(IWorkflow, name=get_parent(self.context, IWorkflowManagedContent).workflow_name)
         for version in IWorkflowVersions(self.context).get_last_versions(count=0):
             state = IWorkflowState(version)
-            item = MenuItem(version, self.request, self.view, self)
-            item.label = translate(_("Version {id} - {state}")).format(
-                id=state.version_id,
-                state=translate(self.workflow.get_state_label(state.state)))
-            item.icon_class = 'fas fa-arrow-right'
-            if version is self.context:
-                item.css_class = 'bg-primary text-white'
-            else:
-                item.icon_class = f'{item.icon_class} text-secondary'
-            item.href = absolute_url(version, self.request,
-                                     'admin#{}'.format(self.request.view_name))
+            item = WorkflowVersionMenuItem(version, self.request, self.view, self, workflow, state)
             yield 'version_{}'.format(state.version_id), item

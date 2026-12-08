@@ -384,7 +384,7 @@ class IWorkflowState(Interface):
                                                    "state"))
 
     state_urgency = Bool(title=_("Urgent request?"),
-                         required=True,
+                         required=False,
                          default=False)
 
     history = List(title="Workflow states history",
@@ -610,7 +610,7 @@ class IWorkflowRequestUrgencyInfo(Interface):
 
     urgent_request = Bool(title=_("Urgent request?"),
                           description=_("Please use this option only when really needed..."),
-                          required=True,
+                          required=False,
                           default=False)
 
 

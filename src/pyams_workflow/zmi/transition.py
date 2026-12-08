@@ -35,6 +35,8 @@ from pyams_zmi.interfaces import IAdminLayer
 
 __docformat__ = 'restructuredtext'
 
+from pyams_zmi.ui.action import get_json_navigation_event
+
 
 @ajax_form_config(name='wf-transition.html',
                   context=IWorkflowVersion, layer=IPyAMSLayer)
@@ -50,7 +52,7 @@ class WorkflowContentTransitionForm(AdminModalAddForm):
         parent = get_parent(self.context, IWorkflowManagedContent)
         workflow = query_utility(IWorkflow, name=parent.workflow_name)
         return workflow.get_transition_by_id(
-            self.request.params.get('workflow.widgets.transition_id'))
+            self.request.get_param('workflow.widgets.transition_id'))
 
     @property
     def subtitle(self):
@@ -131,6 +133,9 @@ class WorkflowContentTransitionFormRenderer(ContextRequestViewAdapter):
             else:
                 target = changes.context
         return {
-            'status': 'redirect',
-            'location': absolute_url(target, self.request, 'admin')
+            'status': 'success',
+            '@myams.events': [
+                get_json_navigation_event('redirect',
+                                          target=absolute_url(target, self.request, 'admin'))
+            ]
         }

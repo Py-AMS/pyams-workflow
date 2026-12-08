@@ -18,7 +18,7 @@ of all available content transitions.
 
 from zope.interface import Interface
 
-from pyams_skin.viewlet.menu import DropdownMenu, MenuDivider, MenuItem
+from pyams_skin.viewlet.menu import DropdownMenuItem, DropdownMenu, MenuDivider, MenuItem
 from pyams_utils.registry import get_utility
 from pyams_utils.traversing import get_parent
 from pyams_utils.url import absolute_url
@@ -34,7 +34,7 @@ __docformat__ = 'restructuredtext'
 from pyams_workflow import _  # pylint: disable=ungrouped-imports
 
 
-class TransitionMenuItem(MenuItem):
+class TransitionMenuItem(DropdownMenuItem):
     """Workflow transition menu item"""
 
     def __init__(self, context, request, view, manager, transition):
@@ -57,7 +57,7 @@ class WorkflowTransitionsMenu(DropdownMenu):
     """Workflow transitions menu"""
 
     status = 'danger'
-    css_class = 'btn-sm'
+    css_class = 'btn-sm me-2'
     label = _("Change status...")
 
     def _get_viewlets(self):

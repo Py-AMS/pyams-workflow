@@ -10,7 +10,8 @@ This package is composed of a set of utility functions, usable into any Pyramid 
 
     >>> import pprint
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
 
@@ -447,7 +448,7 @@ The first version should now be archived:
     datetime.datetime(..., tzinfo=...)
 
     >>> publication_info_2.publication_effective_date = datetime.now(timezone.utc)
-    >>> publication_info_2.publication_expiration_date = datetime.utcnow() + timedelta(days=10)
+    >>> publication_info_2.publication_expiration_date = datetime.now(timezone.utc) + timedelta(days=10)
     >>> IWorkflowPublicationInfo.validateInvariants(publication_info_2)
 
     >>> publication_info_2.content_publication_date is None
@@ -636,7 +637,7 @@ PyAMS provides a view to display content history:
     >>> table = WorkflowVersionHistoryTable(wf_content_2, request)
     >>> table.update()
     >>> print(table.render())
-    <table...data-ams-location='http://example.com/content/++versions++/2'...class="table table-striped table-hover table-sm datatable w-100">
+    <table data-responsive='true' data-auto-width='false' data-searching='false' data-length-change='false'  id='table_...' data-ams-location='http://example.com/content/++versions++/2' data-ams-order='None' class="table-sm datatable w-100">
       <thead >
         <tr >
           <th   data-ams-column-name='date'>Date</th>
@@ -646,20 +647,20 @@ PyAMS provides a view to display content history:
         </tr>
       </thead>
       <tbody>
-        <tr  id='table_...::...'>
-          <td   class="nowrap">.../.../... - ...:...</td>
+        <tr  id='td::workflowhistoryitem::...'>
+          <td  data-sort='...T...+00:00'  class="nowrap">...</td>
           <td  >--</td>
           <td  >--</td>
           <td  >Clone created from version 1 (in « Published » state)</td>
         </tr>
-        <tr  id='table_...::...'>
-          <td   class="nowrap">.../.../... - ...:...</td>
+        <tr  id='td::workflowhistoryitem::...'>
+          <td  data-sort='...T...+00:00'  class="nowrap">...</td>
           <td  >Draft</td>
           <td  >--</td>
           <td  >--</td>
         </tr>
-        <tr  id='table_...::...'>
-          <td   class="nowrap">.../.../... - ...:...</td>
+        <tr  id='td::workflowhistoryitem::...'>
+          <td  data-sort='...T...+00:00'  class="nowrap">...</td>
           <td  >Published</td>
           <td  >--</td>
           <td  >--</td>
@@ -678,24 +679,24 @@ This viewlet is used to display a dropdown menu of all content versions:
     >>> menu.update()
     >>> print(menu.render())
     <div class="d-flex dropdown mx-1">
-        <span class="btn btn-info btn-sm dropdown-toggle"
+        <span class="btn btn-info btn-sm me-2 dropdown-toggle"
               data-toggle="dropdown" aria-expanded="false">
             Version 2 - Published
         </span>
         <span class="dropdown-menu">
             <a class="dropdown-item pl-3 "
-               href="http://example.com/content/++versions++/4/admin#">
-                <i class="fas fa-arrow-right text-secondary fa-fw mr-1"></i>
+               href="http://example.com/content/++versions++/4/admin">
+                <i class="fas fa-arrow-right fa-fw mr-1"></i>
                 Version 4 - Draft
             </a>
-            <a class="dropdown-item pl-3 bg-primary text-white"
-               href="http://example.com/content/++versions++/2/admin#">
+            <a class="dropdown-item pl-3 "
+               href="http://example.com/content/++versions++/2/admin">
                 <i class="fas fa-arrow-right fa-fw mr-1"></i>
                 Version 2 - Published
             </a>
             <a class="dropdown-item pl-3 "
-               href="http://example.com/content/++versions++/1/admin#">
-                <i class="fas fa-arrow-right text-secondary fa-fw mr-1"></i>
+               href="http://example.com/content/++versions++/1/admin">
+                <i class="fas fa-arrow-right fa-fw mr-1"></i>
                 Version 1 - Archived
             </a>
         </span>
@@ -727,7 +728,7 @@ required principals and permissions):
     >>> menu.update()
     >>> print(menu.render())
     <div class="d-flex dropdown mx-1">
-        <span class="btn btn-danger btn-sm dropdown-toggle"
+        <span class="btn btn-danger btn-sm me-2 dropdown-toggle"
               data-toggle="dropdown" aria-expanded="false">
             Change status...
         </span>
